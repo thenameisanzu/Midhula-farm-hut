@@ -1,0 +1,213 @@
+/* ==========================================================================
+   HERO — ARCHITECTURAL VIDEO STAGE & RESTRAINED LIQUID GLASS
+   ========================================================================== */
+
+.mfh-hero {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 112px clamp(20px, 5vw, 64px) clamp(40px, 6vh, 64px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0f14;
+}
+
+.mfh-hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.mfh-hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.72) contrast(1.04);
+}
+
+.mfh-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(11, 15, 20, 0.52) 0%, rgba(11, 15, 20, 0.18) 42%, rgba(11, 15, 20, 0.88) 88%, #0b0f14 100%);
+}
+
+.mfh-hero-inner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+}
+
+.mfh-hero-kicker {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0 0 16px;
+}
+
+.mfh-hero-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  color: #f8fafc;
+  margin: 0 0 20px;
+}
+
+.mfh-hero-desc {
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  line-height: 1.62;
+  color: rgba(241, 245, 249, 0.78);
+  max-width: 520px;
+  margin: 0 0 28px;
+  font-weight: 400;
+}
+
+.mfh-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.mfh-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #0b0f14;
+  background: #ffffff;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.mfh-btn-solid:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+.mfh-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.mfh-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+/* Right side: quiet Liquid Glass Spec Card */
+.mfh-hero-meta {
+  border-radius: 20px;
+  padding: 22px 24px;
+  background: rgba(14, 19, 26, 0.56);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+}
+
+.mfh-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mfh-meta-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mfh-meta-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.mfh-meta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mfh-meta-item strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.mfh-meta-item span {
+  font-size: 0.76rem;
+  color: rgba(226, 232, 240, 0.72);
+}
+
+@media (max-width: 900px) {
+  .mfh-hero {
+    min-height: 92svh;
+    padding: 96px 18px 36px;
+  }
+
+  .mfh-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .mfh-hero-meta {
+    padding: 18px;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mfh-hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .mfh-btn-solid,
+  .mfh-btn-glass {
+    width: 100%;
+  }
+}
