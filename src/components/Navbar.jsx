@@ -12,8 +12,9 @@ const Navbar = () => {
 
     const sections = [
       { id: 'inquiry', key: 'inquiry' },
-      { id: 'shipping', key: 'shipping' },
       { id: 'gallery', key: 'gallery' },
+      { id: 'reviews', key: 'reviews' },
+      { id: 'shipping', key: 'shipping' },
       { id: 'showroom', key: 'showroom' },
     ]
 
@@ -57,19 +58,6 @@ const Navbar = () => {
       ),
     },
     {
-      key: 'gallery',
-      href: '#gallery',
-      label: 'Gallery',
-      color: '#fb923c',
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="4" />
-          <circle cx="8.5" cy="8.5" r="1.5" fill="#fb923c" />
-          <path d="M21 15l-5-5L5 21" />
-        </svg>
-      ),
-    },
-    {
       key: 'shipping',
       href: '#shipping',
       label: 'Shipping',
@@ -80,6 +68,19 @@ const Navbar = () => {
           <path d="M16 8h4l3 3v5h-7V8z" />
           <circle cx="5.5" cy="18.5" r="2.5" />
           <circle cx="18.5" cy="18.5" r="2.5" />
+        </svg>
+      ),
+    },
+    {
+      key: 'gallery',
+      href: '#gallery',
+      label: 'Channels',
+      color: '#fb923c',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="4" />
+          <circle cx="8.5" cy="8.5" r="1.5" fill="#fb923c" />
+          <path d="M21 15l-5-5L5 21" />
         </svg>
       ),
     },
@@ -108,14 +109,14 @@ const Navbar = () => {
           <a href="#showroom" className={`mfh-nav-link ${activeTab === 'showroom' ? 'is-active' : ''}`}>
             Collection
           </a>
-          <a href="#gallery" className={`mfh-nav-link ${activeTab === 'gallery' ? 'is-active' : ''}`}>
-            Farm
-          </a>
           <a href="#shipping" className={`mfh-nav-link ${activeTab === 'shipping' ? 'is-active' : ''}`}>
             Shipping
           </a>
-          <a href="#reviews" className="mfh-nav-link">
+          <a href="#reviews" className={`mfh-nav-link ${activeTab === 'reviews' ? 'is-active' : ''}`}>
             Reviews
+          </a>
+          <a href="#gallery" className={`mfh-nav-link ${activeTab === 'gallery' ? 'is-active' : ''}`}>
+            Channels
           </a>
         </div>
 

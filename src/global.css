@@ -653,19 +653,63 @@ img {
   transform: translateY(-1px);
 }
 
-/* YouTube 3-Column Feed */
-.mfh-yt-grid {
+/* Compact 3-Column YouTube Grid (secondary to Instagram) */
+.mfh-yt-compact-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 16px;
 }
 
-.mfh-yt-card {
+.mfh-yt-compact-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
   text-decoration: none;
   color: inherit;
+  transition: border-color 0.2s ease, transform 0.25s ease, background 0.2s ease;
+}
+
+.mfh-yt-compact-card:hover {
+  border-color: rgba(255, 0, 0, 0.35);
+  background: var(--surface-2);
+  transform: translateY(-3px);
+}
+
+.mfh-yt-compact-card .mfh-yt-thumb {
+  border-radius: 10px;
+}
+
+.mfh-yt-compact-card .mfh-yt-play-badge {
+  width: 40px;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.mfh-yt-compact-card .mfh-yt-title {
+  font-size: 0.85rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .mfh-yt-compact-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mfh-yt-compact-card {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    align-items: center;
+    gap: 12px;
+  }
 }
 
 .mfh-yt-thumb {
@@ -851,22 +895,32 @@ img {
   transform: translateY(-1px);
 }
 
-/* Instagram 3-Column Reels Grid */
+/* Instagram 5-Reel Interactive Expanding Showcase */
 .mfh-ig-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  display: flex;
+  gap: 12px;
+  height: 410px;
 }
 
 .mfh-ig-card {
   position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: 14px;
+  flex: 1;
+  min-width: 0;
+  border-radius: 16px;
   overflow: hidden;
   text-decoration: none;
   background: #0d1117;
   border: 1px solid var(--hairline);
   display: block;
+  transition:
+    flex 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mfh-ig-card:hover {
+  flex: 1.65;
+  border-color: rgba(244, 114, 182, 0.48);
 }
 
 .mfh-ig-card img {
@@ -874,11 +928,15 @@ img {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.mfh-ig-grid:hover .mfh-ig-card:not(:hover) img {
+  filter: brightness(0.68);
 }
 
 .mfh-ig-card:hover img {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 .mfh-ig-reel-icon {
@@ -900,12 +958,11 @@ img {
 .mfh-ig-hover-stats {
   position: absolute;
   inset: 0;
-  background: rgba(8, 10, 14, 0.45);
-  backdrop-filter: blur(2px);
+  background: rgba(8, 10, 14, 0.25);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 16px;
   opacity: 0;
   transition: opacity 0.25s ease;
   z-index: 1;
@@ -919,7 +976,13 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.92rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(11, 15, 20, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.85rem;
   font-weight: 700;
   color: #ffffff;
 }
@@ -929,14 +992,14 @@ img {
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 28px 14px 14px;
-  background: linear-gradient(180deg, transparent 0%, rgba(8, 10, 14, 0.9) 100%);
+  padding: 36px 14px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(8, 10, 14, 0.92) 100%);
   z-index: 2;
 }
 
 .mfh-ig-caption-bar span {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: #f472b6;
   margin-bottom: 2px;
@@ -944,8 +1007,11 @@ img {
 
 .mfh-ig-caption-bar strong {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Google Maps Location Strip */
@@ -1009,25 +1075,37 @@ img {
 }
 
 @media (max-width: 900px) {
-  .mfh-yt-grid {
+  .mfh-yt-theater {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
+  }
+
+  .mfh-yt-queue-item {
+    grid-template-columns: 124px 1fr;
   }
 
   .mfh-ig-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 68vw;
+    height: auto;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .mfh-ig-card {
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
+  }
+
+  .mfh-ig-card:hover {
+    flex: unset;
   }
 
   .mfh-map-strip {
     grid-template-columns: 1fr;
     gap: 20px;
-  }
-}
-
-@media (max-width: 560px) {
-  .mfh-ig-grid {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1447,49 +1525,170 @@ img {
   }
 }
 
+.mfh-inquiry-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mfh-visit-card {
+  border-radius: 18px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mfh-visit-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.mfh-visit-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #38bdf8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mfh-visit-link:hover {
+  text-decoration: underline;
+}
+
 /* ==========================================================================
-   FOOTER
+   FOOTER (MULTI-COLUMN + MOBILE BOTTOM DOCK CLEARANCE)
    ========================================================================== */
 .mfh-footer {
   border-top: 1px solid var(--hairline);
-  padding: 36px clamp(20px, 5vw, 36px);
+  padding: 56px clamp(20px, 5vw, 36px) 32px;
+  background: #080b0f;
 }
 
-.mfh-footer-inner {
+.mfh-footer-grid {
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.9fr 1.1fr;
+  gap: 32px;
+}
+
+.mfh-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mfh-footer-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mfh-footer-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--hairline-strong);
+}
+
+.mfh-footer-title {
+  display: block;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.mfh-footer-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.mfh-footer-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 320px;
+}
+
+.mfh-footer-founder {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.mfh-footer-founder strong {
+  color: var(--text-primary);
+}
+
+.mfh-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mfh-footer-col h4 {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.mfh-footer-col a,
+.mfh-footer-col span {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.45;
+  transition: color 0.18s ease;
+}
+
+.mfh-footer-col a:hover {
+  color: #ffffff;
+}
+
+.mfh-footer-bottom {
   max-width: 1200px;
   margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .mfh-footer-copy {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   margin: 0;
 }
 
-.mfh-footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.mfh-footer-links a {
-  text-decoration: none;
-  font-size: 0.84rem;
-  color: var(--text-secondary);
-  transition: color 0.18s ease;
-}
-
-.mfh-footer-links a:hover {
-  color: #ffffff;
-}
-
 @media (max-width: 900px) {
+  .mfh-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
   .mfh-footer {
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 560px) {
+  .mfh-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }

@@ -15,7 +15,7 @@ const Shipping = () => {
         </div>
 
         <div>
-          <p className="mfh-label">03 · Live Delivery</p>
+          <p className="mfh-label">02 · Live Delivery</p>
           <h2 className="mfh-h2">Packed &amp; Labeled for Safe Transit</h2>
 
           <ul className="mfh-list">

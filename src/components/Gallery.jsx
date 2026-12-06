@@ -6,58 +6,73 @@ import { motion } from 'framer-motion'
 const Gallery = () => {
   const youtubeUrl = 'https://www.youtube.com/channel/UCUtYMR_G5RFADsxhUkESfoQ'
   const instagramUrl = 'https://www.instagram.com/midhula_farm_hut/'
-  const mapsUrl = 'https://maps.google.com/?q=Nootuvatty,Thrissur,Kerala'
 
   const youtubeVideos = [
     {
       id: 'yt-1',
-      title: 'New Guppy Farm Setup from Profits',
-      meta: 'Midhula Farm Hut · 3.5K views',
+      title: 'GUPPY യെ വിറ്റ് GUPPY FARM ഉണ്ടാക്കി | New guppy farm from the guppy profits',
+      meta: '3.5K views',
       duration: '10:25',
       thumbnail: '/images/yt_thumb_1.jpg',
-      href: youtubeUrl,
+      href: 'https://www.youtube.com/watch?v=rVtX4Ns7N9Y',
     },
     {
       id: 'yt-2',
-      title: 'Outdoor Pond Full of Red Jewel Babies',
-      meta: 'Midhula Farm Hut · 12K views',
+      title: 'JEWEL മുട്ട വിരിഞ്ഞു | Outdoor Pond with full of Babies #Red jewel fish',
+      meta: '12K views',
       duration: '9:44',
       thumbnail: '/images/yt_thumb_2.jpg',
-      href: youtubeUrl,
+      href: 'https://www.youtube.com/watch?v=bm1VHR-sdbs',
     },
     {
       id: 'yt-3',
-      title: 'Best Food For Fishes at Our Farm',
-      meta: 'Midhula Farm Hut · 7.8K views',
+      title: 'മടിയന്മാർക്കുള്ള മീൻ തീറ്റ | Best Food For Fishes...But......',
+      meta: '7.8K views',
       duration: '12:59',
       thumbnail: '/images/yt_thumb_3.jpg',
-      href: youtubeUrl,
+      href: 'https://www.youtube.com/watch?v=RFvvwpDLLN0',
     },
   ]
 
   const instagramReels = [
     {
       id: 'ig-1',
-      tag: 'Starting ₹30',
-      title: 'Neocaridina Dwarf Shrimp Colony',
-      likes: '1.4K',
-      thumbnail: '/images/ig_thumb_1.jpg',
+      tag: 'Reel · Koi Stock',
+      title: 'Orange & Black Koi',
+      likes: '1.8K',
+      thumbnail: '/images/ig_reel_1.jpg',
       href: instagramUrl,
     },
     {
       id: 'ig-2',
-      tag: 'Fresh Stock',
-      title: 'Koi Platies & Livebearers',
-      likes: '980',
-      thumbnail: '/images/ig_thumb_2.jpg',
+      tag: 'Reel · Crayfish',
+      title: 'Electric Blue Crayfish',
+      likes: '2.4K',
+      thumbnail: '/images/ig_reel_2.jpg',
       href: instagramUrl,
     },
     {
       id: 'ig-3',
-      tag: 'Collector Pick',
-      title: 'Electric Blue Crayfish Juveniles',
-      likes: '2.1K',
-      thumbnail: '/images/ig_thumb_3.jpg',
+      tag: 'Reel · Breeding',
+      title: 'Snow White Cichlid & Fry',
+      likes: '3.1K',
+      thumbnail: '/images/ig_reel_3.jpg',
+      href: instagramUrl,
+    },
+    {
+      id: 'ig-4',
+      tag: 'Reel · Livebearers',
+      title: 'Red Tuxedo Platies',
+      likes: '1.5K',
+      thumbnail: '/images/ig_reel_4.jpg',
+      href: instagramUrl,
+    },
+    {
+      id: 'ig-5',
+      tag: 'Reel · Farm Update',
+      title: 'Berried Crayfish Eggs',
+      likes: '2.9K',
+      thumbnail: '/images/ig_reel_5.jpg',
       href: instagramUrl,
     },
   ]
@@ -66,105 +81,16 @@ const Gallery = () => {
     <section id="gallery" className="mfh-section">
       <div className="mfh-section-top mfh-reveal">
         <div>
-          <p className="mfh-label">02 · Follow &amp; Visit</p>
-          <h2 className="mfh-h2">Watch Us on YouTube &amp; Instagram</h2>
+          <p className="mfh-label">04 · Watch &amp; Follow</p>
+          <h2 className="mfh-h2">Instagram &amp; YouTube</h2>
         </div>
         <p className="mfh-lead">
-          See how we raise our fish at our Nootuvatty farm, or drop by for a local pickup.
+          See how we raise our fish at our Nootuvatty farm and catch daily stock drops.
         </p>
       </div>
 
       <div className="mfh-platform-stack">
-        {/* 1. Authentic YouTube Channel Layout */}
-        <motion.div
-          className="mfh-platform-group"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="mfh-yt-channel-bar">
-            <div className="mfh-yt-channel-left">
-              <img
-                src="/images/mfh_logo.png"
-                alt="Midhula Farm Hut YouTube"
-                className="mfh-yt-avatar"
-              />
-              <div>
-                <h3 className="mfh-yt-channel-name">
-                  <span>Midhula Farm Hut</span>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="#94a3b8" aria-hidden="true">
-                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6 12.6l1.4-1.4 2.7 2.7 6.5-6.5 1.4 1.4-7.9 7.9z" />
-                  </svg>
-                </h3>
-                <div className="mfh-yt-channel-stats">
-                  @midhula_farm_hut · 91.6K subscribers · Farm Vlogs
-                </div>
-              </div>
-            </div>
-
-            <a
-              href={youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mfh-yt-sub-btn"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path
-                  fill="#FF0000"
-                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"
-                />
-                <path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
-              </svg>
-              <span>Watch on YouTube</span>
-            </a>
-          </div>
-
-          <div className="mfh-yt-grid">
-            {youtubeVideos.map((vid, idx) => (
-              <motion.a
-                key={vid.id}
-                href={vid.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mfh-yt-card"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                whileHover={{ y: -4 }}
-              >
-                <div className="mfh-yt-thumb">
-                  <img src={vid.thumbnail} alt={vid.title} loading="lazy" />
-                  <div className="mfh-yt-play-overlay">
-                    <div className="mfh-yt-play-badge">
-                      <svg viewBox="0 0 24 24" width="22" height="22" fill="#FFFFFF">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  </div>
-                  <span className="mfh-yt-duration">{vid.duration}</span>
-                  <div className="mfh-yt-progress" aria-hidden="true" />
-                </div>
-
-                <div className="mfh-yt-info">
-                  <img
-                    src="/images/mfh_logo.png"
-                    alt=""
-                    className="mfh-yt-mini-avatar"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <div className="mfh-yt-title">{vid.title}</div>
-                    <div className="mfh-yt-meta">{vid.meta}</div>
-                  </div>
-                </div>
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* 2. Authentic Instagram Profile & Reels Layout */}
+        {/* 1. Primary Spotlight: Instagram 5-Reel Expanding Showcase (untouched) */}
         <motion.div
           className="mfh-platform-group"
           initial={{ opacity: 0, y: 24 }}
@@ -241,49 +167,79 @@ const Gallery = () => {
           </div>
         </motion.div>
 
-        {/* 3. Seamless Google Maps Location Strip */}
+        {/* 2. Compact 3-Column YouTube Grid */}
         <motion.div
-          className="mfh-map-strip"
+          className="mfh-platform-group"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="mfh-map-info">
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                <path
-                  fill="#EA4335"
-                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
-                />
-                <circle cx="12" cy="9" r="2.7" fill="#FFFFFF" />
-              </svg>
-              <span className="mfh-label" style={{ margin: 0 }}>
-                Farm Location
-              </span>
+          <div className="mfh-yt-channel-bar">
+            <div className="mfh-yt-channel-left">
+              <img
+                src="/images/mfh_logo.png"
+                alt="Midhula Farm Hut YouTube"
+                className="mfh-yt-avatar"
+              />
+              <div>
+                <h3 className="mfh-yt-channel-name">
+                  <span>Midhula Farm Hut</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="#94a3b8" aria-hidden="true">
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6 12.6l1.4-1.4 2.7 2.7 6.5-6.5 1.4 1.4-7.9 7.9z" />
+                  </svg>
+                </h3>
+                <div className="mfh-yt-channel-stats">
+                  @midhula_farm_hut · 91.6K subscribers
+                </div>
+              </div>
             </div>
 
-            <h3 style={{ margin: 0, fontSize: '1.45rem', fontWeight: 700 }}>
-              Nootuvatty, Thrissur
-            </h3>
-
-            <p className="mfh-map-address">
-              Want to visit the farm or pick up fish in person? Just message us on WhatsApp before
-              coming so we can keep your fish ready.
-            </p>
-
-            <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="mfh-hub-link">
-              Get Directions on Google Maps ↗
+            <a
+              href={youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mfh-yt-sub-btn"
+            >
+              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+                <path
+                  fill="#FF0000"
+                  d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"
+                />
+                <path fill="#FFFFFF" d="M9.6 15.6V8.4l6.3 3.6-6.3 3.6z" />
+              </svg>
+              <span>YouTube Channel ↗</span>
             </a>
           </div>
 
-          <div className="mfh-map-embed">
-            <iframe
-              title="Midhula Farm Hut Location — Nootuvatty, Thrissur"
-              src="https://maps.google.com/maps?q=Nootuvatty,Thrissur,Kerala&t=&z=14&ie=UTF8&iwloc=&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="mfh-yt-compact-grid">
+            {youtubeVideos.map((vid) => (
+              <a
+                key={vid.id}
+                href={vid.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mfh-yt-compact-card"
+              >
+                <div className="mfh-yt-thumb">
+                  <img src={vid.thumbnail} alt={vid.title} loading="lazy" />
+                  <div className="mfh-yt-play-overlay">
+                    <div className="mfh-yt-play-badge">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="#FFFFFF">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
+                  <span className="mfh-yt-duration">{vid.duration}</span>
+                </div>
+                <div>
+                  <div className="mfh-yt-title">{vid.title}</div>
+                  <div className="mfh-yt-meta" style={{ marginTop: '4px' }}>
+                    {vid.meta}
+                  </div>
+                </div>
+              </a>
+            ))}
           </div>
         </motion.div>
       </div>

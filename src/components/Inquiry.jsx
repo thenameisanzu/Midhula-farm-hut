@@ -66,15 +66,48 @@ const Inquiry = ({ selectedStrain, setSelectedStrain }) => {
   return (
     <section id="inquiry" className="mfh-section">
       <div className="mfh-inquiry-grid mfh-reveal">
-        <div>
-          <p className="mfh-label">05 · Place an Order</p>
-          <h2 className="mfh-h2" style={{ marginBottom: '16px' }}>
-            Order on WhatsApp
-          </h2>
-          <p className="mfh-lead">
-            Fill in your name, city, and the fish you want — then slide the WhatsApp icon below to
-            send your order directly to <strong>+91 81291 20437</strong>.
-          </p>
+        <div className="mfh-inquiry-left">
+          <div>
+            <p className="mfh-label">05 · Order &amp; Visit</p>
+            <h2 className="mfh-h2" style={{ marginBottom: '14px' }}>
+              Order on WhatsApp or Visit Us
+            </h2>
+            <p className="mfh-lead">
+              Fill in your details and slide the WhatsApp icon to send your order to{' '}
+              <strong>+91 81291 20437</strong>, or visit our farm in Nootuvatty, Thrissur.
+            </p>
+          </div>
+
+          <div className="mfh-visit-card">
+            <div className="mfh-visit-head">
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path
+                    fill="#EA4335"
+                    d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                  />
+                  <circle cx="12" cy="9" r="2.7" fill="#FFFFFF" />
+                </svg>
+                <strong>Nootuvatty, Thrissur, Kerala</strong>
+              </div>
+              <a
+                href="https://maps.google.com/?q=Nootuvatty,Thrissur,Kerala"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mfh-visit-link"
+              >
+                Directions ↗
+              </a>
+            </div>
+            <div className="mfh-map-embed" style={{ height: '190px' }}>
+              <iframe
+                title="Midhula Farm Hut Location — Nootuvatty, Thrissur"
+                src="https://maps.google.com/maps?q=Nootuvatty,Thrissur,Kerala&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
         </div>
 
         <form onSubmit={(e) => e.preventDefault()} className="mfh-form mfh-glass">
@@ -118,14 +151,16 @@ const Inquiry = ({ selectedStrain, setSelectedStrain }) => {
               onChange={(e) => setSelectedStrain(e.target.value)}
               className="mfh-select"
             >
-              <option value="Farm-Bred Fancy Guppies">Farm-Bred Fancy Guppies (₹180 / pair)</option>
-              <option value="Super Red Halfmoon Betta">Super Red Halfmoon Betta (₹650)</option>
-              <option value="Neocaridina Dwarf Shrimp">Neocaridina Dwarf Shrimp (From ₹30)</option>
-              <option value="Electric Blue & Red Crayfish">
-                Electric Blue &amp; Red Crayfish (₹450)
+              <option value="Half Black Red Guppy">Half Black Red Guppy (₹180 / pair)</option>
+              <option value="Metallic Blue Dragon Guppy">
+                Metallic Blue Dragon Guppy (₹220 / pair)
               </option>
-              <option value="Coral & Tuxedo Platies">Coral &amp; Tuxedo Platies (₹90 / pair)</option>
-              <option value="Royal Blue & White Dumbo">Royal Blue &amp; White Dumbo (₹750)</option>
+              <option value="Koi Tuxedo Platy">Koi Tuxedo Platy (₹90 / pair)</option>
+              <option value="Snow White Polar Parrot">
+                Snow White Polar Parrot (₹250 / pair)
+              </option>
+              <option value="Electric Blue Crayfish">Electric Blue Crayfish (₹450)</option>
+              <option value="Electric Blue Acara">Electric Blue Acara (₹350)</option>
               <option value="Custom Farm Combo / Wholesale">
                 Custom Farm Combo / Wholesale Inquiry
               </option>

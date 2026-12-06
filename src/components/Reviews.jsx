@@ -1,11 +1,9 @@
 'use client'
 
-import React, { useState } from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
 
 const Reviews = () => {
-  const [zoomed, setZoomed] = useState(false)
-
   const chats = [
     {
       id: 1,
@@ -33,11 +31,7 @@ const Reviews = () => {
       <div className="mfh-reviews-stage">
         {/* Seamlessly blended background collage */}
         <div className="mfh-reviews-bg" aria-hidden="true">
-          <img
-            src="/images/whatsapp_reviews.jpg"
-            alt=""
-            loading="lazy"
-          />
+          <img src="/images/whatsapp_reviews.jpg" alt="" loading="lazy" />
           <div className="mfh-reviews-scrim" />
         </div>
 
@@ -61,21 +55,13 @@ const Reviews = () => {
               />
             </svg>
             <p className="mfh-label" style={{ margin: 0 }}>
-              04 · Happy Customers
+              03 · Happy Customers
             </p>
           </div>
           <h2 className="mfh-h2">Real WhatsApp Feedback</h2>
           <p className="mfh-lead">
             Straight from our customer chats after they unboxed their LIVE FISH cartons at home.
           </p>
-          <button
-            type="button"
-            onClick={() => setZoomed(true)}
-            className="mfh-reviews-zoom-btn"
-          >
-            <span>View Full Chat Screenshots</span>
-            <span aria-hidden="true">↗</span>
-          </button>
         </motion.div>
 
         {/* Right Floating Liquid Glass WhatsApp Bubbles */}
@@ -93,39 +79,12 @@ const Reviews = () => {
               <p className="mfh-chat-text">“{chat.message}”</p>
               <div className="mfh-chat-meta">
                 <span>{chat.buyer}</span>
-                <span className="mfh-chat-ticks">
-                  {chat.time} · ✓✓
-                </span>
+                <span className="mfh-chat-ticks">{chat.time} · ✓✓</span>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
-
-      {zoomed && (
-        <div
-          className="mfh-lightbox"
-          onClick={() => setZoomed(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Real WhatsApp Customer Chats"
-        >
-          <div className="mfh-lightbox-box" onClick={(e) => e.stopPropagation()}>
-            <img
-              src="/images/whatsapp_reviews.jpg"
-              alt="Real WhatsApp customer feedback screenshots"
-            />
-            <button
-              type="button"
-              className="mfh-lightbox-close"
-              onClick={() => setZoomed(false)}
-              aria-label="Close preview"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-      )}
     </section>
   )
 }

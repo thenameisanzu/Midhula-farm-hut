@@ -18,7 +18,7 @@ gsap.registerPlugin(ScrollTrigger)
 export default function App() {
   const lenisRef = useRef()
   const contentRef = useRef(null)
-  const [selectedStrain, setSelectedStrain] = useState('Farm-Bred Fancy Guppies')
+  const [selectedStrain, setSelectedStrain] = useState('Half Black Red Guppy')
 
   useEffect(() => {
     function update(time) {
@@ -75,9 +75,9 @@ export default function App() {
 
         <main ref={contentRef}>
           <Showroom onInquire={handleInquire} />
-          <Gallery />
           <Shipping />
           <Reviews />
+          <Gallery />
           <Inquiry selectedStrain={selectedStrain} setSelectedStrain={setSelectedStrain} />
           <Footer />
         </main>
