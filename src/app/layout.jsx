@@ -7,10 +7,11 @@ export const metadata = {
     'Midhula Farm Hut (@midhula_farm_hut) — Ornamental fish farm in Nootuvatty, Thrissur, Kerala. Fancy Guppies, Bettas, Platies, Electric Blue Crayfish, and Neocaridina Shrimp shipped across India.',
   icons: {
     icon: [
-      { url: '/favicon.png', type: 'image/png', sizes: '64x64' },
-      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/favicon.png?v=2', type: 'image/png', sizes: '64x64' },
+      { url: '/favicon.ico?v=2', sizes: '32x32' },
     ],
-    apple: '/apple-touch-icon.png',
+    shortcut: '/favicon.png?v=2',
+    apple: '/apple-touch-icon.png?v=2',
   },
 }
 
