@@ -85,6 +85,8 @@
 }
 
 .mfh-btn-solid {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -96,12 +98,13 @@
   text-decoration: none;
   color: #0b0f14;
   background: #ffffff;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, box-shadow 0.25s ease;
 }
 
 .mfh-btn-solid:hover {
-  background: #e2e8f0;
-  transform: translateY(-1px);
+  background: #f1f5f9;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(255, 255, 255, 0.32);
 }
 
 .mfh-btn-glass {

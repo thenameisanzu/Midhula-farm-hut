@@ -12,6 +12,7 @@ import Shipping from './components/Shipping'
 import Reviews from './components/Reviews'
 import Inquiry from './components/Inquiry'
 import Footer from './components/Footer'
+import WaterClickEffect from './components/WaterClickEffect'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -83,6 +84,7 @@ export default function App() {
       options={{ autoRaf: false, lerp: 0.14, duration: 0.95, touchMultiplier: 1.4 }}
     >
       <div id="top" className="mfh-shell">
+        <WaterClickEffect />
         <Navbar />
         <Hero />
 

@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 
 const Showroom = ({ onInquire }) => {
   const [activeCategory, setActiveCategory] = useState('All')
@@ -119,9 +120,15 @@ const Showroom = ({ onInquire }) => {
         ))}
       </div>
 
-      <div className="mfh-grid">
-        {filteredItems.map((item) => (
-          <article key={item.id} className="mfh-card mfh-reveal">
+      <div className="mfh-grid" key={activeCategory}>
+        {filteredItems.map((item, idx) => (
+          <motion.article
+            key={item.id}
+            className="mfh-card mfh-reveal"
+            initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.32, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div
               className="mfh-card-media"
               onClick={() => setQuickViewItem(item)}
@@ -174,7 +181,7 @@ const Showroom = ({ onInquire }) => {
                 </a>
               </div>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
 
