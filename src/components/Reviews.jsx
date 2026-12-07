@@ -28,10 +28,10 @@ const Reviews = () => {
 
   return (
     <section id="reviews" className="mfh-section">
-      <div className="mfh-reviews-stage">
+      <div className="mfh-reviews-stage mfh-reveal">
         {/* Seamlessly blended background collage */}
         <div className="mfh-reviews-bg" aria-hidden="true">
-          <img src="/images/whatsapp_reviews.jpg" alt="" loading="lazy" />
+          <img src="/images/whatsapp_reviews.webp" alt="" loading="lazy" />
           <div className="mfh-reviews-scrim" />
         </div>
 

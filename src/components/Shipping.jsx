@@ -8,7 +8,7 @@ const Shipping = () => {
       <div className="mfh-split mfh-reveal">
         <div className="mfh-split-media">
           <img
-            src="/images/live_fish_boxes.jpg"
+            src="/images/live_fish_boxes.webp"
             alt="Midhula Farm Hut LIVE FISH labeled courier boxes ready for dispatch"
             loading="lazy"
           />

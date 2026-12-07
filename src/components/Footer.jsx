@@ -15,7 +15,7 @@ const Footer = () => {
         {/* Brand Column */}
         <div className="mfh-footer-brand">
           <div className="mfh-footer-brand-head">
-            <img src="/images/mfh_logo.png" alt="Midhula Farm Hut" className="mfh-footer-logo" />
+            <img src="/images/mfh_logo.webp" alt="Midhula Farm Hut" className="mfh-footer-logo" />
             <div>
               <strong className="mfh-footer-title">Midhula Farm Hut</strong>
               <span className="mfh-footer-sub">Ornamental Fish Farm · Thrissur</span>

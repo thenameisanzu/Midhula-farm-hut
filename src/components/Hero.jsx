@@ -15,7 +15,7 @@ const Hero = () => {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="metadata"
           className="mfh-hero-video"
           controls={false}
         />

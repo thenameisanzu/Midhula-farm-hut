@@ -5,6 +5,7 @@
 .mfh-hero {
   position: relative;
   min-height: 100svh;
+  min-height: 100dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -185,8 +186,9 @@
 
 @media (max-width: 900px) {
   .mfh-hero {
-    min-height: 92svh;
-    padding: 96px 18px 36px;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: 88px 18px calc(88px + env(safe-area-inset-bottom));
   }
 
   .mfh-hero-inner {

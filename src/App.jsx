@@ -37,18 +37,27 @@ export default function App() {
     const ctx = gsap.context(() => {
       const blocks = gsap.utils.toArray('.mfh-reveal')
 
+      const isMobile = window.innerWidth < 768
       blocks.forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 20 },
+          {
+            opacity: 0,
+            y: isMobile ? 16 : 24,
+            filter: isMobile ? 'blur(4px)' : 'blur(8px)',
+            scale: 0.99,
+          },
           {
             opacity: 1,
             y: 0,
-            duration: 0.55,
-            ease: 'power2.out',
+            filter: 'blur(0px)',
+            scale: 1,
+            duration: isMobile ? 0.38 : 0.48,
+            ease: 'power3.out',
+            clearProps: 'filter,transform',
             scrollTrigger: {
               trigger: el,
-              start: 'top 90%',
+              start: 'top 92%',
               once: true,
             },
           }
@@ -68,7 +77,11 @@ export default function App() {
   }
 
   return (
-    <ReactLenis root ref={lenisRef} options={{ autoRaf: false, lerp: 0.1, duration: 1.05 }}>
+    <ReactLenis
+      root
+      ref={lenisRef}
+      options={{ autoRaf: false, lerp: 0.14, duration: 0.95, touchMultiplier: 1.4 }}
+    >
       <div id="top" className="mfh-shell">
         <Navbar />
         <Hero />

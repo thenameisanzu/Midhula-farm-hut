@@ -47,7 +47,7 @@ const Navbar = () => {
     {
       key: 'showroom',
       href: '#showroom',
-      label: 'Fish',
+      label: 'Collection',
       color: '#f472b6',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="#f472b6" strokeLinecap="round" strokeLinejoin="round">
@@ -101,7 +101,7 @@ const Navbar = () => {
     <>
       <nav className={`mfh-top-nav ${isScrolled ? 'is-scrolled' : ''}`} aria-label="Primary Navigation">
         <a href="#top" className="mfh-brand" aria-label="Midhula Farm Hut Home">
-          <img src="/images/mfh_logo.png" alt="Midhula Farm Hut" className="mfh-brand-logo" />
+          <img src="/images/mfh_logo.webp" alt="Midhula Farm Hut" className="mfh-brand-logo" />
           <span className="mfh-brand-name">Midhula Farm Hut</span>
         </a>
 

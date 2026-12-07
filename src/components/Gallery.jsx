@@ -13,7 +13,7 @@ const Gallery = () => {
       title: 'GUPPY യെ വിറ്റ് GUPPY FARM ഉണ്ടാക്കി | New guppy farm from the guppy profits',
       meta: '3.5K views',
       duration: '10:25',
-      thumbnail: '/images/yt_thumb_1.jpg',
+      thumbnail: '/images/yt_thumb_1.webp',
       href: 'https://www.youtube.com/watch?v=rVtX4Ns7N9Y',
     },
     {
@@ -21,7 +21,7 @@ const Gallery = () => {
       title: 'JEWEL മുട്ട വിരിഞ്ഞു | Outdoor Pond with full of Babies #Red jewel fish',
       meta: '12K views',
       duration: '9:44',
-      thumbnail: '/images/yt_thumb_2.jpg',
+      thumbnail: '/images/yt_thumb_2.webp',
       href: 'https://www.youtube.com/watch?v=bm1VHR-sdbs',
     },
     {
@@ -29,7 +29,7 @@ const Gallery = () => {
       title: 'മടിയന്മാർക്കുള്ള മീൻ തീറ്റ | Best Food For Fishes...But......',
       meta: '7.8K views',
       duration: '12:59',
-      thumbnail: '/images/yt_thumb_3.jpg',
+      thumbnail: '/images/yt_thumb_3.webp',
       href: 'https://www.youtube.com/watch?v=RFvvwpDLLN0',
     },
   ]
@@ -40,7 +40,7 @@ const Gallery = () => {
       tag: 'Reel · Koi Stock',
       title: 'Orange & Black Koi',
       likes: '1.8K',
-      thumbnail: '/images/ig_reel_1.jpg',
+      thumbnail: '/images/ig_reel_1.webp',
       href: instagramUrl,
     },
     {
@@ -48,7 +48,7 @@ const Gallery = () => {
       tag: 'Reel · Crayfish',
       title: 'Electric Blue Crayfish',
       likes: '2.4K',
-      thumbnail: '/images/ig_reel_2.jpg',
+      thumbnail: '/images/ig_reel_2.webp',
       href: instagramUrl,
     },
     {
@@ -56,7 +56,7 @@ const Gallery = () => {
       tag: 'Reel · Breeding',
       title: 'Snow White Cichlid & Fry',
       likes: '3.1K',
-      thumbnail: '/images/ig_reel_3.jpg',
+      thumbnail: '/images/ig_reel_3.webp',
       href: instagramUrl,
     },
     {
@@ -64,7 +64,7 @@ const Gallery = () => {
       tag: 'Reel · Livebearers',
       title: 'Red Tuxedo Platies',
       likes: '1.5K',
-      thumbnail: '/images/ig_reel_4.jpg',
+      thumbnail: '/images/ig_reel_4.webp',
       href: instagramUrl,
     },
     {
@@ -72,7 +72,7 @@ const Gallery = () => {
       tag: 'Reel · Farm Update',
       title: 'Berried Crayfish Eggs',
       likes: '2.9K',
-      thumbnail: '/images/ig_reel_5.jpg',
+      thumbnail: '/images/ig_reel_5.webp',
       href: instagramUrl,
     },
   ]
@@ -102,7 +102,7 @@ const Gallery = () => {
             <div className="mfh-ig-profile-left">
               <div className="mfh-ig-story-ring">
                 <img
-                  src="/images/mfh_logo.png"
+                  src="/images/mfh_logo.webp"
                   alt="@midhula_farm_hut"
                   className="mfh-ig-avatar"
                 />
@@ -178,7 +178,7 @@ const Gallery = () => {
           <div className="mfh-yt-channel-bar">
             <div className="mfh-yt-channel-left">
               <img
-                src="/images/mfh_logo.png"
+                src="/images/mfh_logo.webp"
                 alt="Midhula Farm Hut YouTube"
                 className="mfh-yt-avatar"
               />
