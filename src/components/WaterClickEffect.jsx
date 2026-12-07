@@ -42,8 +42,8 @@ const WaterClickEffect = () => {
         x,
         y,
         age: 0,
-        duration: 34, // ~560ms
-        maxRadius: 42,
+        duration: 28, // ~450ms quick, crisp ripple
+        maxRadius: 34,
       })
       startLoop()
     }
@@ -71,7 +71,7 @@ const WaterClickEffect = () => {
         }
       }
 
-      // 2. Subtle neutral water depth ripples on click/tap
+      // 2. Single quick, transparent, ultra-subtle click ripple
       for (let i = ripples.length - 1; i >= 0; i--) {
         const r = ripples[i]
         r.age += 1
@@ -81,51 +81,26 @@ const WaterClickEffect = () => {
           continue
         }
 
-        const easeOut = 1 - Math.pow(1 - t, 3)
-        const fade = Math.pow(1 - t, 1.6)
-        const radius = 6 + r.maxRadius * easeOut
+        const ease = 1 - Math.pow(1 - t, 3)
+        const fade = Math.pow(1 - t, 1.8)
+        const radius = 5 + r.maxRadius * ease
 
         const waveGrad = ctx.createRadialGradient(
           r.x,
           r.y,
-          Math.max(0, radius - 10),
+          Math.max(0, radius - 7),
           r.x,
           r.y,
-          radius + 4
+          radius + 2
         )
         waveGrad.addColorStop(0, 'rgba(255, 255, 255, 0)')
-        waveGrad.addColorStop(0.45, `rgba(0, 0, 0, ${0.18 * fade})`)
-        waveGrad.addColorStop(0.72, `rgba(255, 255, 255, ${0.22 * fade})`)
+        waveGrad.addColorStop(0.65, `rgba(255, 255, 255, ${0.14 * fade})`)
         waveGrad.addColorStop(1, 'rgba(255, 255, 255, 0)')
 
         ctx.beginPath()
-        ctx.arc(r.x, r.y, radius + 4, 0, Math.PI * 2)
+        ctx.arc(r.x, r.y, radius + 2, 0, Math.PI * 2)
         ctx.fillStyle = waveGrad
         ctx.fill()
-
-        if (t > 0.16) {
-          const t2 = (t - 0.16) / 0.84
-          const ease2 = 1 - Math.pow(1 - t2, 3)
-          const fade2 = Math.pow(1 - t2, 1.7)
-          const radius2 = 4 + r.maxRadius * 0.58 * ease2
-
-          const grad2 = ctx.createRadialGradient(
-            r.x,
-            r.y,
-            Math.max(0, radius2 - 6),
-            r.x,
-            r.y,
-            radius2 + 3
-          )
-          grad2.addColorStop(0, 'rgba(255, 255, 255, 0)')
-          grad2.addColorStop(0.65, `rgba(255, 255, 255, ${0.14 * fade2})`)
-          grad2.addColorStop(1, 'rgba(255, 255, 255, 0)')
-
-          ctx.beginPath()
-          ctx.arc(r.x, r.y, radius2 + 3, 0, Math.PI * 2)
-          ctx.fillStyle = grad2
-          ctx.fill()
-        }
       }
 
       const cursorMoving =
